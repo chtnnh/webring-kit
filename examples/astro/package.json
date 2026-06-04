@@ -1,0 +1,20 @@
+{
+  "name": "webring-kit-example-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "copy:webring": "mkdir -p public/vendor && cp ../../packages/element/dist/webring-element.js public/vendor/webring-element.js",
+    "predev": "pnpm copy:webring",
+    "dev": "astro dev",
+    "prebuild": "pnpm copy:webring",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@webring-kit/element": "workspace:*",
+    "astro": "^5.12.0",
+    "typescript": "^5.8.3"
+  },
+  "version": "0.1.1-smoke.5"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "webring-kit-example-eleventy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  },
+  "version": "0.1.1-smoke.5"
+}

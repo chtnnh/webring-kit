@@ -1,0 +1,22 @@
+{
+  "name": "webring-kit-example-sveltekit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sveltejs/adapter-auto": "^6.1.0",
+    "@sveltejs/kit": "^2.27.0",
+    "@sveltejs/vite-plugin-svelte": "^6.1.0",
+    "@webring-kit/element": "workspace:*",
+    "svelte": "^5.36.14",
+    "vite": "^7.0.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "version": "0.1.1-smoke.5"
+}

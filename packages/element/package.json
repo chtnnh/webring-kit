@@ -1,0 +1,47 @@
+{
+  "name": "@webring-kit/element",
+  "version": "0.1.1-smoke.5",
+  "description": "Native Web Components for embedding webring navigation, lists, and badges.",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "import": "./dist/define.js",
+      "default": "./dist/define.js"
+    },
+    "./dist/webring-element.js": "./dist/webring-element.js",
+    "./dist/webring-element.iife.js": "./dist/webring-element.iife.js"
+  },
+  "files": [
+    "dist",
+    "custom-elements.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@webring-kit/core": "workspace:*"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@custom-elements-manifest/analyzer": "^0.10.4"
+  }
+}

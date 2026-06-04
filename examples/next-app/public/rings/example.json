@@ -1,0 +1,44 @@
+{
+  "$schema": "https://webring.dev/schemas/ring.schema.json",
+  "version": 1,
+  "id": "indie-devs",
+  "name": "Indie Devs Webring",
+  "description": "Personal sites from independent developers.",
+  "homepage": "https://example.com/webring",
+  "maintainers": [
+    {
+      "name": "Example Maintainer",
+      "url": "https://example.com"
+    }
+  ],
+  "sites": [
+    {
+      "id": "alice",
+      "title": "Alice's Notes",
+      "url": "https://alice.example.com",
+      "description": "Systems, compilers, and personal notes.",
+      "tags": ["systems", "personal-site"],
+      "owner": {
+        "name": "Alice",
+        "url": "https://alice.example.com/about"
+      },
+      "status": "active"
+    },
+    {
+      "id": "bob",
+      "title": "Bob Builds",
+      "url": "https://bob.example.net",
+      "description": "Frontend experiments and OSS notes.",
+      "tags": ["frontend", "oss"],
+      "status": "active"
+    },
+    {
+      "id": "cara",
+      "title": "Cara's Lab",
+      "url": "https://cara.example.org",
+      "description": "Research logs and design notes.",
+      "tags": ["research", "design"],
+      "status": "active"
+    }
+  ]
+}

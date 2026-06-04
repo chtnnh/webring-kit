@@ -1,0 +1,49 @@
+{
+  "name": "webring-kit-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portable Web Component and tooling for GitHub-backed webrings.",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "packageManager": "pnpm@11.5.1+sha512.93f7b57422ea7068257235b4c16eb60762eb68e1dc23723199cc739043ea9be2c4143274a399d8c6defa2b1176226d9ca1c4b63482d6200c1a8fbaa78c1d1485",
+  "scripts": {
+    "build": "pnpm -r build",
+    "dev": "pnpm --filter @webring-kit/element dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "pnpm -r lint",
+    "build:packages": "pnpm --filter @webring-kit/core build && pnpm --filter @webring-kit/schemas build && pnpm --filter @webring-kit/element build && pnpm --filter @webring-kit/react build && pnpm --filter @webring-kit/next build && pnpm --filter @webring-kit/cli build",
+    "typecheck": "pnpm build:packages && pnpm -r --workspace-concurrency=1 typecheck",
+    "validate:example-ring": "node packages/cli/dist/index.js validate rings/example.json",
+    "build:examples": "pnpm --filter webring-kit-example-vanilla build && pnpm --filter webring-kit-example-react-vite build && pnpm --filter webring-kit-example-next-app build && pnpm --filter webring-kit-example-sveltekit build && pnpm --filter webring-kit-example-astro build && pnpm --filter webring-kit-example-eleventy build",
+    "verify": "pnpm build:packages && pnpm typecheck && pnpm build && pnpm test && pnpm test:e2e && pnpm validate:example-ring && pnpm build-index:example-ring",
+    "check-sites:example-ring": "node packages/cli/dist/index.js check-sites rings/example.json",
+    "build-index:example-ring": "node packages/cli/dist/index.js build-index rings/example.json --out /tmp/webring-index.json",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish",
+    "pack:release": "node scripts/pack-release.mjs",
+    "publish:tarballs": "for tgz in ./release-tarballs/*.tgz; do [ -e \"$tgz\" ] || { echo \"No release tarballs found\"; exit 1; }; npm publish \"$tgz\" --access public; done",
+    "release:trusted": "pnpm verify && pnpm pack:release && pnpm publish:tarballs",
+    "publish:tarballs:local": "for tgz in ./release-tarballs/*.tgz; do [ -e \"$tgz\" ] || { echo \"No release tarballs found\"; exit 1; }; npm publish \"$tgz\" --registry http://localhost:4873 --access public --tag smoke; done"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^24.12.4",
+    "@vitejs/plugin-react": "^4.7.0",
+    "@vitest/browser": "^3.2.6",
+    "@vitest/coverage-v8": "^4.1.8",
+    "execa": "^9.6.1",
+    "happy-dom": "^20.9.0",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.5",
+    "vitest": "^3.2.6"
+  }
+}

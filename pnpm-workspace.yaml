@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "examples/*"
+allowBuilds:
+  esbuild: true
+  rs-module-lexer: true
+  sharp: true

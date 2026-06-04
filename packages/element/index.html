@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Webring Kit Demo</title>
+    <script type="module" src="/src/define.ts"></script>
+    <style>
+      body {
+        max-width: 720px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Webring Kit Demo</h1>
+    <webring-nav src="/rings/example.json" site="https://alice.example.com" random="true"></webring-nav>
+    <webring-list src="/rings/example.json"></webring-list>
+    <webring-badge src="/rings/example.json"></webring-badge>
+  </body>
+</html>

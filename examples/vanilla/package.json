@@ -1,0 +1,17 @@
+{
+  "name": "webring-kit-example-vanilla",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@webring-kit/element": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^7.0.6"
+  },
+  "version": "0.1.1-smoke.5"
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@webring-kit/schemas",
+  "version": "0.1.1-smoke.5",
+  "description": "JSON Schemas for Webring Kit ring and site manifests.",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "exports": {
+    "./ring.schema.json": "./ring.schema.json",
+    "./site.schema.json": "./site.schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "ring.schema.json",
+    "site.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node -e \"console.log('schemas ready')\"",
+    "typecheck": "node -e \"console.log('schemas ready')\""
+  }
+}

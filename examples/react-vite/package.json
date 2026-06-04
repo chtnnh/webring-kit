@@ -1,0 +1,21 @@
+{
+  "name": "webring-kit-example-react-vite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "@webring-kit/react": "workspace:*",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "vite": "^7.0.6"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "version": "0.1.1-smoke.5"
+}

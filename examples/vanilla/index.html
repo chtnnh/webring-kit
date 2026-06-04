@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanilla Webring Kit Example</title>
+    <script type="module">
+      import "@webring-kit/element";
+    </script>
+    <style>
+      body {
+        max-width: 680px;
+        margin: 4rem auto;
+        padding: 0 1rem;
+        font-family: ui-serif, Georgia, serif;
+      }
+      footer {
+        margin-top: 4rem;
+        border-top: 1px solid currentColor;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Alice's Notes</h1>
+      <p>This is a plain HTML page using the Webring Kit custom element.</p>
+    </main>
+    <footer>
+      <webring-nav src="/rings/example.json" site="https://alice.example.com" random="true"></webring-nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      - run: npm install -g npm@latest
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - run: pnpm pack:release
+
+      - name: Inspect release tarballs
+        run: |
+          for tgz in release-tarballs/*.tgz; do
+            echo "==== $tgz ===="
+            tar -tzf "$tgz" | sort
+          done
+
+      - name: Publish packages with npm trusted publishing
+        run: |
+          set -euo pipefail
+
+          npm publish release-tarballs/webring-kit-core-*.tgz --access public
+          npm publish release-tarballs/webring-kit-schemas-*.tgz --access public
+          npm publish release-tarballs/webring-kit-element-*.tgz --access public
+          npm publish release-tarballs/webring-kit-react-*.tgz --access public
+          npm publish release-tarballs/webring-kit-next-*.tgz --access public
+          npm publish release-tarballs/webring-kit-cli-*.tgz --access public
