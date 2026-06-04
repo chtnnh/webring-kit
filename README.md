@@ -50,10 +50,3 @@ pnpm validate:example-ring
 ## Repository layout
 
 See `docs/architecture.md` and `docs/implementation-plan.md`.
-
-## TODO
-
-- [ ] Add package specific READMEs
-- [ ] Add tests - including integration and e2e
-- [ ] Add CI workflows for tests
-- [ ] Add security disclosure policy
