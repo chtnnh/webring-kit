@@ -1,7 +1,9 @@
 name: Release
 
 on:
-  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
 
 permissions:
   contents: read
@@ -9,36 +11,63 @@ permissions:
 
 jobs:
   publish:
+    name: Publish npm packages
     runs-on: ubuntu-latest
+    environment: npm-release
 
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22.14.0
           registry-url: https://registry.npmjs.org
           cache: pnpm
 
-      - run: npm install -g npm@latest
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm verify
-      - run: pnpm pack:release
+      - name: Upgrade npm
+        run: npm install -g npm@latest
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify
+        run: pnpm verify
+
+      - name: Pack release tarballs
+        run: pnpm pack:release
 
       - name: Inspect release tarballs
         run: |
-          for tgz in release-tarballs/*.tgz; do
+          set -euo pipefail
+
+          for tgz in ./release-tarballs/*.tgz; do
             echo "==== $tgz ===="
             tar -tzf "$tgz" | sort
+            echo
+            echo "Embedded package metadata:"
+            tar -xOzf "$tgz" package/package.json | node -e '
+              let data = "";
+              process.stdin.on("data", c => data += c);
+              process.stdin.on("end", () => {
+                const pkg = JSON.parse(data);
+                console.log(`${pkg.name}@${pkg.version}`);
+              });
+            '
+            echo
           done
 
-      - name: Publish packages with npm trusted publishing
+      - name: Publish packages with trusted publishing
         run: |
           set -euo pipefail
 
-          npm publish release-tarballs/webring-kit-core-*.tgz --access public
-          npm publish release-tarballs/webring-kit-schemas-*.tgz --access public
-          npm publish release-tarballs/webring-kit-element-*.tgz --access public
-          npm publish release-tarballs/webring-kit-react-*.tgz --access public
-          npm publish release-tarballs/webring-kit-next-*.tgz --access public
-          npm publish release-tarballs/webring-kit-cli-*.tgz --access public
+          npm publish ./release-tarballs/webring-kit-core-*.tgz --access public
+          npm publish ./release-tarballs/webring-kit-schemas-*.tgz --access public
+          npm publish ./release-tarballs/webring-kit-element-*.tgz --access public
+          npm publish ./release-tarballs/webring-kit-react-*.tgz --access public
+          npm publish ./release-tarballs/webring-kit-next-*.tgz --access public
+          npm publish ./release-tarballs/webring-kit-cli-*.tgz --access public
