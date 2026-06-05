@@ -18,5 +18,5 @@
   "devDependencies": {
     "typescript": "^5.8.3"
   },
-  "version": "0.1.1-smoke.5"
+  "version": "0.1.0"
 }

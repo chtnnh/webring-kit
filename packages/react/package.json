@@ -1,6 +1,6 @@
 {
   "name": "@webring-kit/react",
-  "version": "0.1.1-smoke.5",
+  "version": "0.1.0",
   "description": "React wrappers for Webring Kit custom elements.",
   "license": "MIT",
   "publishConfig": {

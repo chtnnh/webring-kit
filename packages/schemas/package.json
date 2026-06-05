@@ -1,6 +1,6 @@
 {
   "name": "@webring-kit/schemas",
-  "version": "0.1.1-smoke.5",
+  "version": "0.1.0",
   "description": "JSON Schemas for Webring Kit ring and site manifests.",
   "license": "MIT",
   "publishConfig": {
