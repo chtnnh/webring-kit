@@ -22,5 +22,13 @@
   "scripts": {
     "build": "node -e \"console.log('schemas ready')\"",
     "typecheck": "node -e \"console.log('schemas ready')\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chtnnh/webring-kit"
+  },
+  "homepage": "https://github.com/chtnnh/webring-kit",
+  "bugs": {
+    "url": "https://github.com/chtnnh/webring-kit/issues"
   }
 }

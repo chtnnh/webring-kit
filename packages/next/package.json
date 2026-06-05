@@ -43,5 +43,13 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chtnnh/webring-kit"
+  },
+  "homepage": "https://github.com/chtnnh/webring-kit",
+  "bugs": {
+    "url": "https://github.com/chtnnh/webring-kit/issues"
   }
 }
