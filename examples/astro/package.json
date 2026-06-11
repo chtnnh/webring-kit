@@ -13,7 +13,7 @@
   "dependencies": {
     "@astrojs/check": "^0.9.4",
     "@webring-kit/element": "workspace:*",
-    "astro": "^5.12.0",
+    "astro": "^6.4.6",
     "typescript": "^5.8.3"
   },
   "version": "0.1.1"
